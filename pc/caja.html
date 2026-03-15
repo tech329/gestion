@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Caja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/creditos.css">
+    <link rel="stylesheet" href="css/caja.css">
+</head>
+<body class="page-creditos page-caja">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Cargando caja...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <header class="main-header creditos-header caja-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Inicio</span>
+                </a>
+                <div class="header-divider"></div>
+                <img src="../img/logo.webp" alt="Logo" class="header-logo">
+                <div class="header-info">
+                    <h1>Módulo de Caja</h1>
+                    <p>Consulta de pagos, papeletas y licitud de fondos</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-badge">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info-text">
+                        <span class="user-name" id="user-name">Usuario</span>
+                        <span class="user-email" id="user-email">correo@gestion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="creditos-main caja-main">
+        <section class="creditos-hero caja-hero">
+            <div>
+                <p class="section-kicker">Operación de caja</p>
+                <h2>Herramientas del módulo Caja</h2>
+                <p>Consulta rápida de valores de pago, papeletas y licitud de fondos con datos obtenidos desde los nuevos servicios.</p>
+            </div>
+            <div class="creditos-hero-stats caja-hero-stats">
+                <div>
+                    <span>Consultar pago</span>
+                    <strong id="stat-consultas">0</strong>
+                </div>
+                <div>
+                    <span>Papeletas</span>
+                    <strong id="stat-papeletas">0</strong>
+                </div>
+                <div>
+                    <span>Licitud</span>
+                    <strong id="stat-licitud">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="caja-section-switcher" id="section-switcher">
+            <button type="button" class="section-switch-button is-active" data-section="consultas">
+                <i class="fas fa-search-dollar"></i>
+                <span>Consultar pago</span>
+            </button>
+            <button type="button" class="section-switch-button" data-section="papeletas">
+                <i class="fas fa-file-invoice"></i>
+                <span>Papeletas</span>
+            </button>
+            <button type="button" class="section-switch-button" data-section="licitud">
+                <i class="fas fa-file-contract"></i>
+                <span>Licitud</span>
+            </button>
+        </section>
+
+        <section class="caja-panel" data-panel="consultas">
+            <div class="creditos-toolbar caja-toolbar">
+                <div class="toolbar-search">
+                    <i class="fas fa-search"></i>
+                    <input id="consult-search-input" type="text" placeholder="Buscar por cédula o nombre del socio">
+                </div>
+                <div class="toolbar-filters caja-toolbar-actions">
+                    <button type="button" class="secondary-button" id="consult-refresh-button">
+                        <i class="fas fa-rotate-right"></i>
+                        <span>Actualizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="creditos-table-card caja-table-card">
+                <div class="table-shell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cédula</th>
+                                <th>Socio</th>
+                                <th>Monto aprobado</th>
+                                <th>Crédito</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="consult-results-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="empty-state hidden" id="consult-empty-state">
+                <div class="empty-icon"><i class="fas fa-file-circle-xmark"></i></div>
+                <h3>Sin resultados</h3>
+                <p>No se encontraron coincidencias para la búsqueda actual.</p>
+            </section>
+        </section>
+
+        <section class="caja-panel hidden" data-panel="papeletas">
+            <div class="creditos-toolbar caja-toolbar">
+                <div class="toolbar-search">
+                    <i class="fas fa-search"></i>
+                    <input id="papeletas-search-input" type="text" placeholder="Buscar por papeleta, socio o cédula">
+                </div>
+                <div class="toolbar-filters caja-toolbar-actions">
+                    <button type="button" class="secondary-button" id="papeletas-report-button">
+                        <i class="fas fa-file-lines"></i>
+                        <span>Reporte</span>
+                    </button>
+                    <button type="button" class="secondary-button" id="papeletas-refresh-button">
+                        <i class="fas fa-rotate-right"></i>
+                        <span>Actualizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="creditos-table-card caja-table-card">
+                <div class="table-shell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Papeleta</th>
+                                <th>Fecha</th>
+                                <th>Socio</th>
+                                <th>Cédula</th>
+                                <th>Tipo</th>
+                                <th>Monto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="papeletas-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="empty-state hidden" id="papeletas-empty-state">
+                <div class="empty-icon"><i class="fas fa-receipt"></i></div>
+                <h3>Sin papeletas</h3>
+                <p>No hay resultados para los filtros actuales.</p>
+            </section>
+        </section>
+
+        <section class="caja-panel hidden" data-panel="licitud">
+            <div class="creditos-toolbar caja-toolbar licitud-toolbar">
+                <div class="toolbar-search">
+                    <i class="fas fa-search"></i>
+                    <input id="licitud-search-input" type="text" placeholder="Buscar por identificación o nombres completos">
+                </div>
+                <div class="toolbar-filters caja-toolbar-actions">
+                    <button type="button" class="primary-button" id="licitud-new-button">
+                        <i class="fas fa-plus"></i>
+                        <span>Nueva licitud</span>
+                    </button>
+                    <button type="button" class="secondary-button" id="licitud-report-button">
+                        <i class="fas fa-file-lines"></i>
+                        <span>Reporte</span>
+                    </button>
+                    <button type="button" class="secondary-button" id="licitud-refresh-button">
+                        <i class="fas fa-rotate-right"></i>
+                        <span>Actualizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <section class="creditos-table-card caja-table-card">
+                <div class="table-shell">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Transacción</th>
+                                <th>Identificación</th>
+                                <th>Nombres</th>
+                                <th>Valor</th>
+                                <th>Agencia</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="licitud-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="empty-state hidden" id="licitud-empty-state">
+                <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+                <h3>Sin registros</h3>
+                <p>No hay registros de licitud para los filtros actuales.</p>
+            </section>
+        </section>
+    </main>
+
+    <div class="detail-modal hidden" id="detail-modal">
+        <div class="detail-card caja-detail-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker" id="detail-kicker">Detalle</p>
+                    <h3 id="detail-title">Registro</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-detail-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="detail-grid" id="detail-grid"></div>
+            <div class="detail-actions caja-detail-actions" id="detail-actions">
+                <a href="#" target="_blank" class="secondary-button hidden" id="detail-link-button">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    <span>Abrir</span>
+                </a>
+                <button type="button" class="secondary-button hidden" id="detail-print-button">
+                    <i class="fas fa-print"></i>
+                    <span>Imprimir</span>
+                </button>
+                <button type="button" class="primary-button" id="close-detail-footer-button">
+                    <span>Cerrar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden" id="licitud-form-modal">
+        <div class="detail-card caja-detail-card caja-form-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Nueva licitud</p>
+                    <h3 id="licitud-form-title">Registrar licitud de fondos</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-licitud-form-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <form id="licitud-form" class="caja-form-layout">
+                <input type="hidden" id="licitud-id">
+                <div class="form-field">
+                    <label for="licitud-agencia">Agencia</label>
+                    <input type="text" id="licitud-agencia" value="MATRIZ" readonly required>
+                </div>
+                <div class="form-field">
+                    <label for="licitud-transaccion">Transacción</label>
+                    <select id="licitud-transaccion" required>
+                        <option value="">Seleccione...</option>
+                        <option value="DEPOSITO AHORROS">DEPOSITO AHORROS</option>
+                        <option value="AHORRO PROGRAMADO">AHORRO PROGRAMADO</option>
+                        <option value="OTROS">OTROS</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="licitud-fecha">Fecha ingreso</label>
+                    <input type="date" id="licitud-fecha" required>
+                </div>
+                <div class="form-field">
+                    <label for="licitud-identificacion">Identificación</label>
+                    <input type="text" id="licitud-identificacion" maxlength="10" placeholder="Ingrese cédula de 10 dígitos" required>
+                    <small id="licitud-lookup-status">Al completar 10 dígitos se consultará el nombre.</small>
+                </div>
+                <div class="form-field form-field-full">
+                    <label for="licitud-nombres">Nombres completos</label>
+                    <input type="text" id="licitud-nombres" placeholder="Nombre del socio o cliente" required>
+                </div>
+                <div class="form-field form-field-full ciiu-field">
+                    <label for="licitud-actividad-input">Actividad económica</label>
+                    <input type="text" id="licitud-actividad-input" placeholder="Buscar actividad o código CIIU" autocomplete="off" required>
+                    <small id="licitud-ciiu-status" class="hidden">Cargando catálogo CIIU...</small>
+                    <input type="hidden" id="licitud-actividad-codigo">
+                    <div class="caja-lookup-results hidden" id="licitud-actividad-list"></div>
+                </div>
+                <div class="form-field">
+                    <label for="licitud-documento">Documento</label>
+                    <input type="text" id="licitud-documento" placeholder="Número de voucher o soporte" required>
+                </div>
+                <div class="form-field">
+                    <label for="licitud-valor">Valor operación</label>
+                    <input type="text" id="licitud-valor" inputmode="decimal" placeholder="1234.56" required>
+                    <small>Use punto para decimales y no use separador de miles.</small>
+                </div>
+                <div class="form-field form-field-full">
+                    <label for="licitud-observacion">Observación</label>
+                    <textarea id="licitud-observacion" rows="3" placeholder="Detalle adicional de la operación"></textarea>
+                </div>
+            </form>
+            <div class="detail-actions caja-detail-actions">
+                <button type="button" class="secondary-button" id="cancel-licitud-form-button">
+                    <span>Cancelar</span>
+                </button>
+                <button type="submit" form="licitud-form" class="primary-button" id="submit-licitud-form-button">
+                    <span>Guardar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="js/caja.js"></script>
+</body>
+</html>

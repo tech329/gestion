@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Cuentas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/creditos.css">
+    <link rel="stylesheet" href="css/cuentas.css">
+</head>
+<body class="page-creditos page-cuentas">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Cargando cuentas...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <header class="main-header creditos-header cuentas-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Inicio</span>
+                </a>
+                <div class="header-divider"></div>
+                <img src="../img/logo.webp" alt="Logo" class="header-logo">
+                <div class="header-info">
+                    <h1>Módulo de Cuentas</h1>
+                    <p>Consulta de aperturas, observaciones y expedientes de cuenta</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-badge">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info-text">
+                        <span class="user-name" id="user-name">Usuario</span>
+                        <span class="user-email" id="user-email">correo@gestion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="creditos-main cuentas-main">
+        <section class="creditos-hero cuentas-hero">
+            <div>
+                <p class="section-kicker">Consulta operativa</p>
+                <h2>Cuentas registradas</h2>
+                <p>La información se obtiene desde el nuevo servicio de cuentas y conserva los criterios de consulta del módulo original.</p>
+            </div>
+            <div class="creditos-hero-stats cuentas-hero-stats">
+                <div>
+                    <span>Registros</span>
+                    <strong id="stat-records">0</strong>
+                </div>
+                <div>
+                    <span>Pendientes</span>
+                    <strong id="stat-pending">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="creditos-toolbar cuentas-toolbar">
+            <div class="toolbar-search">
+                <i class="fas fa-search"></i>
+                <input id="search-input" type="text" placeholder="Buscar por cédula, socio, cuenta u oficial">
+            </div>
+            <div class="toolbar-filters cuentas-filters">
+                <select id="status-filter">
+                    <option value="all">Todos los estados</option>
+                    <option value="regularizado">Regularizados</option>
+                    <option value="no-regularizado">Pendientes</option>
+                </select>
+                <select id="asesor-filter">
+                    <option value="all">Oficial: todos</option>
+                </select>
+                <select id="month-filter">
+                    <option value="all">Mes: todos</option>
+                    <option value="0">Enero</option>
+                    <option value="1">Febrero</option>
+                    <option value="2">Marzo</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Mayo</option>
+                    <option value="5">Junio</option>
+                    <option value="6">Julio</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Septiembre</option>
+                    <option value="9">Octubre</option>
+                    <option value="10">Noviembre</option>
+                    <option value="11">Diciembre</option>
+                </select>
+                <button type="button" class="secondary-button" id="report-button">
+                    <i class="fas fa-file-lines"></i>
+                    <span>Reporte</span>
+                </button>
+                <button type="button" class="primary-button" id="create-button">
+                    <i class="fas fa-plus"></i>
+                    <span>Nuevo</span>
+                </button>
+                <button type="button" class="secondary-button" id="refresh-button">
+                    <i class="fas fa-rotate-right"></i>
+                    <span>Actualizar</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="creditos-table-card cuentas-table-card">
+            <div class="table-shell">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button type="button" data-sort="created_at">Emisión <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="cedula">Cédula <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="apellido_1">Socio <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="cuenta">Cuenta <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="asesor">Oficial <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="regularizado">Estado <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuentas-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="empty-state hidden" id="empty-state">
+            <div class="empty-icon"><i class="fas fa-file-circle-xmark"></i></div>
+            <h3>Sin resultados</h3>
+            <p>No se encontraron cuentas con los filtros actuales.</p>
+        </section>
+    </main>
+
+    <div class="detail-modal hidden" id="detail-modal">
+        <div class="detail-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Detalle de cuenta</p>
+                    <h3 id="detail-name">Socio</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-detail-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="detail-grid" id="detail-grid"></div>
+            <div class="detail-actions">
+                <button type="button" class="primary-button" id="close-detail-footer-button">
+                    <span>Cerrar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden" id="create-modal">
+        <div class="detail-card create-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Nuevo registro</p>
+                    <h3>Registrar cuenta</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-create-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="create-account-form" class="create-form" autocomplete="off" spellcheck="false">
+                <div class="create-autofill-trap" aria-hidden="true">
+                    <input type="text" tabindex="-1" autocomplete="username">
+                    <input type="password" tabindex="-1" autocomplete="new-password">
+                </div>
+                <div class="create-form-grid create-form-grid-wide">
+                    <label class="create-field create-field-wide">
+                        <span>Cédula</span>
+                        <div class="cedula-row">
+                            <input type="text" id="create-cedula" name="cedula" inputmode="numeric" maxlength="10" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ingrese la cédula" required readonly data-unlock-on-focus="true">
+                            <button type="button" class="secondary-button lookup-button" id="lookup-cedula-button">
+                                <i class="fas fa-id-card"></i>
+                                <span>Buscar</span>
+                            </button>
+                        </div>
+                        <small id="cedula-lookup-status">Ingrese la cédula para consultar los datos.</small>
+                    </label>
+                </div>
+
+                <div class="create-form-grid">
+                    <label class="create-field">
+                        <span>Primer apellido</span>
+                        <input type="text" id="create-apellido-1" name="apellido_1" autocomplete="new-password" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Primer apellido" required readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Segundo apellido</span>
+                        <input type="text" id="create-apellido-2" name="apellido_2" autocomplete="new-password" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Segundo apellido" readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Primer nombre</span>
+                        <input type="text" id="create-nombre-1" name="nombre_1" autocomplete="new-password" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Primer nombre" required readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Segundo nombre</span>
+                        <input type="text" id="create-nombre-2" name="nombre_2" autocomplete="new-password" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Segundo nombre" readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Correo</span>
+                        <input type="text" id="create-correo" name="correo" inputmode="email" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="correo@dominio.com" required readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Celular</span>
+                        <input type="text" id="create-celular" name="celular" inputmode="numeric" maxlength="10" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="0999999999" required readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field">
+                        <span>Fecha de emisión</span>
+                        <input type="date" id="create-emisioncuenta" name="emisioncuenta" autocomplete="off" required>
+                    </label>
+                    <label class="create-field create-field-wide">
+                        <span>Número de cuenta</span>
+                        <input type="text" id="create-cuenta" name="cuenta" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Número de cuenta" required readonly data-unlock-on-focus="true">
+                    </label>
+                    <label class="create-field create-field-wide">
+                        <span>Observaciones</span>
+                        <textarea id="create-observaciones" name="observaciones" rows="3" autocomplete="new-password" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Observaciones adicionales" readonly data-unlock-on-focus="true"></textarea>
+                    </label>
+                </div>
+
+                <div class="detail-actions">
+                    <button type="button" class="secondary-button" id="cancel-create-button">
+                        <span>Cancelar</span>
+                    </button>
+                    <button type="submit" class="primary-button" id="submit-create-button">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Registrar cuenta</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden" id="observation-modal">
+        <div class="detail-card create-card observation-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Actualizar registro</p>
+                    <h3>Editar observaciones</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-observation-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="observation-form" class="create-form" autocomplete="off" spellcheck="false">
+                <input type="hidden" id="observation-id">
+                <div class="create-form-grid create-form-grid-wide">
+                    <label class="create-field create-field-wide">
+                        <span>Observaciones</span>
+                        <textarea id="observation-text" rows="5" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Ingrese la novedad u observación"></textarea>
+                    </label>
+                </div>
+
+                <div class="detail-actions">
+                    <button type="button" class="secondary-button" id="cancel-observation-button">
+                        <span>Cancelar</span>
+                    </button>
+                    <button type="submit" class="primary-button" id="save-observation-button">
+                        <i class="fas fa-floppy-disk"></i>
+                        <span>Guardar observaciones</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden" id="confirm-modal">
+        <div class="detail-card confirm-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Confirmación</p>
+                    <h3 id="confirm-title">Actualizar cuenta</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-confirm-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <p class="confirm-copy" id="confirm-message">¿Deseas continuar?</p>
+            <div class="detail-actions">
+                <button type="button" class="secondary-button" id="cancel-confirm-button">
+                    <span>Cancelar</span>
+                </button>
+                <button type="button" class="primary-button" id="accept-confirm-button">
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden operation-feedback-modal" id="operation-feedback-modal">
+        <div class="detail-card operation-feedback-card">
+            <div class="loading-spinner operation-feedback-spinner"></div>
+            <p class="section-kicker">Procesando</p>
+            <h3 id="operation-feedback-title">Guardando cambios</h3>
+            <p class="confirm-copy" id="operation-feedback-message">Espera un momento mientras confirmamos la operación.</p>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="js/cuentas.js"></script>
+</body>
+</html>

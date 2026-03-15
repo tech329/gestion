@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Acceso móvil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+</head>
+<body class="mobile-page login-page">
+    <div id="session-loader" class="session-loader hidden">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="session-loader-text">Preparando tu sesión...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <main class="mobile-login-shell">
+        <section class="mobile-login-header">
+            <img src="../img/logo.webp" alt="Tupak Rantina" class="mobile-login-logo">
+            <p class="section-kicker invert">Tupak Rantina</p>
+            <h1>Centro de Gestión</h1>
+            <p>Accede de forma segura a tus herramientas y procesos de trabajo diario.</p>
+        </section>
+
+        <section class="mobile-login-highlights" aria-label="Características principales">
+            <article class="mobile-highlight-card">
+                <i class="fas fa-shield-halved"></i>
+                <strong>Acceso seguro</strong>
+                <span>Ingreso protegido con verificación.</span>
+            </article>
+            <article class="mobile-highlight-card">
+                <i class="fas fa-bolt"></i>
+                <strong>Trabajo ágil</strong>
+                <span>Acceso rápido a tus procesos clave.</span>
+            </article>
+            <article class="mobile-highlight-card">
+                <i class="fas fa-mobile-screen-button"></i>
+                <strong>Diseño móvil</strong>
+                <span>Flujo adaptado para uso diario.</span>
+            </article>
+        </section>
+
+        <section class="mobile-login-card">
+            <div class="mobile-step-header">
+                <h2 id="step-title">Iniciar sesión</h2>
+                <p id="step-copy">Ingresa tu cédula para continuar.</p>
+            </div>
+
+            <div class="error-box hidden" id="error-box"></div>
+
+            <div id="login-step" class="step-pane">
+                <form id="cedula-form" class="form-stack">
+                    <label class="field-label" for="cedula-input">Cédula</label>
+                    <div class="input-shell">
+                        <i class="fas fa-id-card"></i>
+                        <input id="cedula-input" type="text" maxlength="10" inputmode="numeric" placeholder="Ej: 1002345678" required>
+                    </div>
+                    <button type="submit" class="primary-button" id="cedula-button">
+                        <span>Validar acceso</span>
+                        <i class="fas fa-arrow-right" data-icon></i>
+                        <span class="mini-loader hidden" data-loader></span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="otp-step" class="step-pane hidden">
+                <div class="otp-box mobile">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <p>Código enviado al número registrado</p>
+                        <strong>*******<span id="last-digits">0000</span></strong>
+                    </div>
+                </div>
+                <form id="otp-form" class="form-stack">
+                    <label class="field-label" for="otp-input">Código de seguridad</label>
+                    <div class="input-shell">
+                        <i class="fas fa-key"></i>
+                        <input id="otp-input" type="text" maxlength="6" placeholder="ABC123" required>
+                    </div>
+                    <button type="submit" class="primary-button" id="otp-button">
+                        <span>Ingresar</span>
+                        <i class="fas fa-right-to-bracket" data-icon></i>
+                        <span class="mini-loader hidden" data-loader></span>
+                    </button>
+                    <button type="button" class="secondary-button" id="restart-button">Volver a empezar</button>
+                </form>
+            </div>
+
+            <div class="mobile-login-footer">
+                <p>Uso interno sujeto a confidencialidad.</p>
+                <button type="button" class="text-button" id="open-terms">Ver términos</button>
+                <div class="mobile-login-powered-by">
+                    <span>POWERED BY</span>
+                    <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="terms-modal hidden" id="terms-modal">
+        <div class="terms-card mobile">
+            <div class="terms-header">
+                <i class="fas fa-file-shield"></i>
+                <div>
+                    <h3>Términos y condiciones</h3>
+                    <p>Uso interno y confidencial</p>
+                </div>
+            </div>
+            <div class="terms-body">
+                <h4>Uso institucional</h4>
+                <p>La plataforma está destinada exclusivamente a colaboradores autorizados.</p>
+                <h4>Confidencialidad</h4>
+                <p>Queda prohibido compartir o reproducir la información a la que se acceda desde la aplicación.</p>
+                <h4>Responsabilidad</h4>
+                <p>El acceso es personal e intransferible y puede ser auditado por la institución.</p>
+            </div>
+            <div class="terms-footer">
+                <label class="check-row">
+                    <input type="checkbox" id="terms-checkbox">
+                    <span>He leído y acepto los términos.</span>
+                </label>
+                <button type="button" class="primary-button" id="accept-terms-button" disabled>
+                    <span>Aceptar y continuar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="../shared/viewport.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

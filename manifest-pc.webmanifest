@@ -1,0 +1,22 @@
+{
+  "name": "GESTION PC",
+  "short_name": "GESTION PC",
+  "description": "Panel operativo de escritorio de Tupak Rantina.",
+  "start_url": "./pc/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#001749",
+  "theme_color": "#001749",
+  "icons": [
+    {
+      "src": "./img/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "./img/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

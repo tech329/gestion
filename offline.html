@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Sin conexión</title>
+    <style>
+        :root {
+            --primary: #001749;
+            --blue: #015cd0;
+            --secondary: #e48410;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--blue));
+            color: #fff;
+        }
+
+        .offline-card {
+            width: min(100%, 520px);
+            border-radius: 28px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .offline-card img {
+            width: 90px;
+            margin-bottom: 18px;
+        }
+
+        .offline-card h1 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .offline-card p {
+            margin: 0;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .offline-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        button {
+            appearance: none;
+            border: 0;
+            border-radius: 18px;
+            padding: 14px 18px;
+            font: inherit;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, var(--secondary), #f0a827);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main class="offline-card">
+        <img src="img/logo.webp" alt="Tupak Rantina">
+        <h1>Sin conexión</h1>
+        <p>No fue posible acceder a la versión más reciente de GESTION. Revisa tu conexión y vuelve a intentarlo.</p>
+        <div class="offline-actions">
+            <button type="button" onclick="window.location.reload()">Reintentar</button>
+        </div>
+    </main>
+</body>
+</html>

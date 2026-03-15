@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Créditos móvil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+</head>
+<body class="mobile-page creditos-page">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Cargando créditos...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <header class="mobile-header creditos-mobile-header">
+        <div class="mobile-header-left">
+            <button type="button" class="mobile-back-button" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div>
+                <h1>Créditos</h1>
+                <p>Consulta y seguimiento</p>
+            </div>
+        </div>
+        <div class="mobile-avatar" id="mobile-avatar">U</div>
+    </header>
+
+    <main class="mobile-main creditos-mobile-main">
+        <section class="welcome-card compact">
+            <p class="section-kicker">Resumen</p>
+            <h2 id="stat-records">0 registros</h2>
+            <div class="welcome-meta" id="stat-amount">$0,00 colocados</div>
+        </section>
+
+        <section class="mobile-creditos-toolbar">
+            <div class="input-shell compact">
+                <i class="fas fa-search"></i>
+                <input id="search-input" type="text" placeholder="Buscar por socio, cédula o crédito">
+            </div>
+            <div class="toolbar-row">
+                <select id="status-filter">
+                    <option value="all">Todos</option>
+                    <option value="regularizado">Regularizados</option>
+                    <option value="no-regularizado">Pendientes</option>
+                </select>
+                <button type="button" class="secondary-button" id="refresh-button">Actualizar</button>
+            </div>
+        </section>
+
+        <section class="mobile-grid" id="creditos-list"></section>
+        <section class="mobile-empty-state hidden" id="empty-state">
+            <div class="mobile-empty-icon"><i class="fas fa-file-circle-xmark"></i></div>
+            <h3>Sin resultados</h3>
+            <p>No se encontraron créditos con los filtros actuales.</p>
+        </section>
+    </main>
+
+    <div class="terms-modal hidden" id="detail-modal">
+        <div class="terms-card mobile detail-mobile-card">
+            <div class="terms-header">
+                <i class="fas fa-file-lines"></i>
+                <div>
+                    <h3 id="detail-name">Detalle</h3>
+                    <p>Información del crédito</p>
+                </div>
+            </div>
+            <div class="terms-body detail-mobile-grid" id="detail-grid"></div>
+            <div class="terms-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="secondary-button hidden" id="acta-link">Ver tabla</a>
+                <button type="button" class="primary-button" id="close-detail-button">
+                    <span>Cerrar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="js/creditos.js"></script>
+</body>
+</html>

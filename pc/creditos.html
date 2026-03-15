@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Créditos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/creditos.css">
+</head>
+<body class="page-creditos">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Cargando créditos...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <header class="main-header creditos-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Inicio</span>
+                </a>
+                <div class="header-divider"></div>
+                <img src="../img/logo.webp" alt="Logo" class="header-logo">
+                <div class="header-info">
+                    <h1>Módulo de Créditos</h1>
+                    <p>Consulta y seguimiento de operaciones aprobadas</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-badge">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info-text">
+                        <span class="user-name" id="user-name">Usuario</span>
+                        <span class="user-email" id="user-email">correo@gestion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="creditos-main">
+        <section class="creditos-hero">
+            <div>
+                <p class="section-kicker">Consulta operativa</p>
+                <h2>Créditos disponibles</h2>
+                <p>Los datos se cargan con el mismo servicio utilizado por cartera y se filtran según el perfil del usuario.</p>
+            </div>
+            <div class="creditos-hero-stats">
+                <div>
+                    <span>Registros</span>
+                    <strong id="stat-records">0</strong>
+                </div>
+                <div>
+                    <span>Monto total</span>
+                    <strong id="stat-amount">$0,00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="creditos-toolbar">
+            <div class="toolbar-search">
+                <i class="fas fa-search"></i>
+                <input id="search-input" type="text" placeholder="Buscar por cédula, socio, crédito o asesor">
+            </div>
+            <div class="toolbar-filters">
+                <select id="status-filter">
+                    <option value="all">Todos los estados</option>
+                    <option value="regularizado">Regularizados</option>
+                    <option value="no-regularizado">No regularizados</option>
+                </select>
+                <button type="button" class="secondary-button" id="report-button">
+                    <i class="fas fa-file-lines"></i>
+                    <span>Reporte</span>
+                </button>
+                <button type="button" class="secondary-button" id="refresh-button">
+                    <i class="fas fa-rotate-right"></i>
+                    <span>Actualizar</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="creditos-table-card">
+            <div class="table-shell">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button type="button" data-sort="fecha_hora">Fecha <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="cedula_socio">Cédula <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="nombre_socio">Socio <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="monto_aprobado">Monto <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="credito">Crédito <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="asesor_credito">Asesor <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th><button type="button" data-sort="regularizado_cred">Estado <i class="fas fa-sort sort-icon"></i></button></th>
+                            <th>Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="creditos-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="empty-state hidden" id="empty-state">
+            <div class="empty-icon"><i class="fas fa-file-circle-xmark"></i></div>
+            <h3>Sin resultados</h3>
+            <p>No se encontraron créditos con los filtros actuales.</p>
+        </section>
+    </main>
+
+    <div class="detail-modal hidden" id="detail-modal">
+        <div class="detail-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Detalle de crédito</p>
+                    <h3 id="detail-name">Socio</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-detail-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="detail-grid" id="detail-grid"></div>
+            <div class="detail-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="secondary-button hidden" id="acta-link">
+                    <i class="fas fa-table"></i>
+                    <span>Ver tabla</span>
+                </a>
+                <button type="button" class="primary-button" id="close-detail-footer-button">
+                    <span>Cerrar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-modal hidden" id="confirm-modal">
+        <div class="detail-card confirm-card">
+            <div class="detail-head">
+                <div>
+                    <p class="section-kicker">Confirmación</p>
+                    <h3 id="confirm-title">Actualizar estado</h3>
+                </div>
+                <button type="button" class="icon-button" id="close-confirm-button">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <p class="confirm-copy" id="confirm-message">¿Deseas continuar?</p>
+            <div class="detail-actions">
+                <button type="button" class="secondary-button" id="cancel-confirm-button">
+                    <span>Cancelar</span>
+                </button>
+                <button type="button" class="primary-button" id="accept-confirm-button">
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="js/creditos.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Panel móvil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+</head>
+<body class="mobile-page dashboard-page">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Verificando sesión...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <header class="mobile-header">
+        <div class="mobile-header-left">
+            <img src="../img/logo.webp" alt="Tupak Rantina" class="header-logo">
+            <div>
+                <h1>Tupak Rantina</h1>
+                <p>Centro de Gestión</p>
+            </div>
+        </div>
+        <div class="mobile-avatar" id="mobile-avatar">U</div>
+    </header>
+
+    <main class="mobile-main">
+        <section class="welcome-card">
+            <p class="section-kicker">Bienvenido</p>
+            <h2>Hola, <span id="welcome-name">Usuario</span></h2>
+            <p class="welcome-intro">Selecciona el módulo que necesitas para continuar.</p>
+            <p id="welcome-role">rol</p>
+            <div class="welcome-meta" id="welcome-email">sesion@gestion</div>
+        </section>
+
+        <section class="status-card">
+            <div>
+                <p class="section-kicker">Acceso disponible</p>
+                <strong>Herramientas según tu perfil</strong>
+            </div>
+            <span class="status-chip">Activo</span>
+        </section>
+
+        <section class="mobile-grid" id="modules-grid"></section>
+        <section class="mobile-empty-state hidden" id="no-modules-state">
+            <div class="mobile-empty-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Sin módulos asignados</h3>
+            <p>Tu usuario no tiene herramientas disponibles por ahora. Consulta con administración si necesitas acceso.</p>
+        </section>
+
+        <section class="mobile-powered-by-card">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionsblack.webp" alt="LP Solutions">
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button type="button" class="bottom-nav-item active">
+            <i class="fas fa-house"></i>
+            <span>Inicio</span>
+        </button>
+        <button type="button" class="bottom-nav-item" id="logout-button">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Salir</span>
+        </button>
+    </nav>
+
+    <div class="mobile-toast hidden" id="mobile-toast"></div>
+
+    <script src="../shared/config.js"></script>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="../shared/viewport.js"></script>
+    <script src="js/mobile-main.js"></script>
+</body>
+</html>

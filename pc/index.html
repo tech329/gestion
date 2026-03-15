@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Panel PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="app-shell page-dashboard">
+    <div id="loading-screen" class="loading-screen" style="display:flex;">
+        <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Verificando sesión...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="brand-panel">
+            <img src="../img/logo.webp" alt="Tupak Rantina" class="brand-logo">
+            <h1>Centro de Gestión</h1>
+            <p class="brand-subtitle">Tupak Rantina</p>
+            <p class="brand-copy">Acceso central a módulos operativos, consultas internas y seguimiento diario.</p>
+        </div>
+
+        <div class="user-panel">
+            <div class="user-avatar" id="sidebar-avatar">U</div>
+            <div>
+                <p class="user-name" id="sidebar-name">Usuario</p>
+                <p class="user-meta" id="sidebar-email">sesion@gestion</p>
+                <span class="role-pill" id="sidebar-role">rol</span>
+            </div>
+        </div>
+
+        <div class="sidebar-actions">
+            <button type="button" class="ghost-button active">
+                <i class="fas fa-house"></i>
+                <span>Inicio</span>
+            </button>
+            <button type="button" class="ghost-button" id="logout-button">
+                <i class="fas fa-right-from-bracket"></i>
+                <span>Cerrar sesión</span>
+            </button>
+        </div>
+
+        <div class="sidebar-powered-by">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="main-header">
+            <div>
+                <p class="section-kicker">Centro de gestión</p>
+                <h2>Bienvenido, <span id="headline-name">Usuario</span></h2>
+                <p class="section-copy">Selecciona el módulo que necesitas para continuar con tu jornada.</p>
+            </div>
+            <div class="session-summary">
+                <span class="summary-label">Sesion activa</span>
+                <strong id="header-name">Usuario</strong>
+                <span id="header-role">rol</span>
+            </div>
+        </header>
+
+        <section class="hero-card">
+            <div>
+                <p class="hero-kicker">Acceso disponible</p>
+                <h3>Herramientas habilitadas para tu perfil</h3>
+                <p>El contenido visible se ajusta a los permisos activos de tu sesión.</p>
+            </div>
+            <div class="hero-badge">
+                <span>Perfil</span>
+                <strong id="hero-role">Activo</strong>
+            </div>
+        </section>
+
+        <section class="module-grid" id="modules-grid"></section>
+        <section class="empty-state hidden" id="no-modules-state">
+            <div class="empty-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Sin módulos disponibles</h3>
+            <p>Tu usuario no tiene herramientas asignadas en este momento. Si necesitas acceso, comunícate con el administrador.</p>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../shared/config.js"></script>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="../shared/viewport.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

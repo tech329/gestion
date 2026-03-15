@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION 2.0</title>
+    <link rel="icon" href="img/logo.webp" type="image/webp">
+    <style>
+        :root {
+            --primary: #001749;
+            --blue: #015cd0;
+            --secondary: #e48410;
+            --app-height: 100vh;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: var(--app-height);
+            display: grid;
+            place-items: center;
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 28%),
+                linear-gradient(135deg, var(--primary) 0%, var(--blue) 100%);
+            color: #fff;
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .shell {
+            width: min(100%, 460px);
+            text-align: center;
+            padding: 32px 28px;
+            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 28px 60px rgba(0, 18, 56, 0.24);
+            backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            width: 110px;
+            margin-bottom: 1.5rem;
+            animation: float 2.4s ease-in-out infinite;
+        }
+
+        .spinner {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 1.5rem;
+            border-radius: 999px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--secondary);
+            animation: spin 1s linear infinite;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.4rem;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.98rem;
+        }
+
+        .loading-subtext {
+            margin-top: 0.42rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            opacity: 0.78;
+        }
+
+        .footer span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+        }
+
+        .footer img {
+            height: 18px;
+            filter: brightness(0) invert(1);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <img src="img/logo.webp" alt="Tupak Rantina" class="logo">
+        <div class="spinner"></div>
+        <h1>Centro de Gestión</h1>
+        <p>Verificando la mejor experiencia para tu dispositivo.</p>
+        <p class="loading-subtext">Tupak Rantina</p>
+        <div class="footer">
+            <span>POWERED BY</span>
+            <img src="img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </main>
+
+    <script src="shared/pwa.js"></script>
+    <script src="shared/viewport.js"></script>
+    <script>
+        (function () {
+            function getDeviceProfile() {
+                const userAgent = navigator.userAgent || navigator.vendor || window.opera || '';
+                const widthCandidates = [window.innerWidth, window.screen && window.screen.width].filter(function (value) {
+                    return Number.isFinite(value) && value > 0;
+                });
+                const heightCandidates = [window.innerHeight, window.screen && window.screen.height].filter(function (value) {
+                    return Number.isFinite(value) && value > 0;
+                });
+                const shortSide = Math.min.apply(null, widthCandidates.concat(heightCandidates));
+                const longSide = Math.max.apply(null, widthCandidates.concat(heightCandidates));
+                const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+                const coarsePointer = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : false;
+                const touchDevice = hasTouch || coarsePointer;
+                const androidPhone = /Android.+Mobile/i.test(userAgent);
+                const phoneUserAgent = /iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|IEMobile|Mobile/i.test(userAgent) || androidPhone;
+                const tabletUserAgent = /iPad|Tablet|PlayBook|Silk/i.test(userAgent) || (/Android/i.test(userAgent) && !/Mobile/i.test(userAgent));
+                const looksLikePhone = touchDevice && shortSide <= 915 && longSide <= 1600;
+                const looksLikeTablet = touchDevice && shortSide > 915 && shortSide <= 1280 && longSide <= 1800;
+                const isPhone = phoneUserAgent || (!tabletUserAgent && looksLikePhone);
+                const isTablet = tabletUserAgent || (!isPhone && looksLikeTablet);
+
+                return {
+                    isMobile: isPhone || isTablet || (touchDevice && shortSide <= 1280)
+                };
+            }
+
+            setTimeout(function () {
+                window.location.href = getDeviceProfile().isMobile ? 'mobile/index.html' : 'pc/index.html';
+            }, 700);
+        })();
+    </script>
+</body>
+</html>

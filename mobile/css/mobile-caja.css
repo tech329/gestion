@@ -1,0 +1,63 @@
+.caja-mobile-main {
+    display: grid;
+    gap: 14px;
+}
+
+.caja-mobile-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mobile-switch-button {
+    appearance: none;
+    border: 1px solid rgba(18, 32, 51, 0.08);
+    background: #fff;
+    border-radius: 18px;
+    min-height: 46px;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.mobile-switch-button.is-active {
+    background: linear-gradient(135deg, #001749, #015cd0);
+    color: #fff;
+    border-color: transparent;
+}
+
+.caja-mobile-actions .secondary-button {
+    width: 100%;
+}
+
+.caja-mobile-ciiu {
+    display: grid;
+    gap: 10px;
+}
+
+.caja-mobile-ciiu-results {
+    display: grid;
+    gap: 8px;
+}
+
+.caja-mobile-ciiu-item {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0, 23, 73, 0.08);
+    display: grid;
+    gap: 4px;
+}
+
+.caja-mobile-ciiu-item strong {
+    color: var(--primary);
+}
+
+.caja-mobile-ciiu-item span {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.caja-mobile-detail-actions {
+    display: grid;
+    gap: 10px;
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001749">
+    <title>GESTION | Acceso PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page-login pc-login-page">
+    <div id="session-loader" class="session-loader hidden">
+            <div class="loading-stack">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="session-loader-text">Preparando tu sesión...</div>
+            <div class="loading-brand">GESTION</div>
+        </div>
+        <div class="loading-footer">
+            <span>POWERED BY</span>
+            <img src="../img/lpsolutionswithe.webp" alt="LP Solutions">
+        </div>
+    </div>
+
+    <main class="login-shell login-shell-pc">
+        <section class="login-hero">
+            <img src="../img/logo.webp" alt="Tupak Rantina" class="login-hero-logo">
+            <p class="eyebrow">Tupak Rantina</p>
+            <h1>Centro de Gestión</h1>
+            <p class="login-hero-copy">Accede de forma segura a tus herramientas de trabajo, consultas internas y procesos operativos diarios.</p>
+            <div class="feature-list">
+                <article>
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                        <strong>Acceso seguro</strong>
+                        <span>Ingreso protegido con validación por código.</span>
+                    </div>
+                </article>
+                <article>
+                    <i class="fas fa-folder-open"></i>
+                    <div>
+                        <strong>Gestión centralizada</strong>
+                        <span>Consulta y organiza procesos clave desde un solo lugar.</span>
+                    </div>
+                </article>
+                <article>
+                    <i class="fas fa-desktop"></i>
+                    <div>
+                        <strong>Trabajo ágil</strong>
+                        <span>Interfaz diseñada para uso operativo continuo.</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="login-card-panel">
+            <div class="login-card-header">
+                <p class="eyebrow">Acceso interno</p>
+                <h2 id="step-title">Iniciar sesión</h2>
+                <p id="step-copy">Ingresa tu número de cédula para continuar.</p>
+            </div>
+
+            <div class="error-box hidden" id="error-box"></div>
+
+            <div id="login-step" class="step-pane">
+                <form id="cedula-form" class="form-stack">
+                    <label class="field-label" for="cedula-input">Cédula</label>
+                    <div class="input-shell">
+                        <i class="fas fa-id-card"></i>
+                        <input id="cedula-input" type="text" maxlength="10" inputmode="numeric" placeholder="Ej: 1002345678" required>
+                    </div>
+                    <button type="submit" class="primary-button" id="cedula-button">
+                        <span>Validar acceso</span>
+                        <i class="fas fa-arrow-right" data-icon></i>
+                        <span class="mini-loader hidden" data-loader></span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="otp-step" class="step-pane hidden">
+                <div class="otp-box">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <p>Codigo enviado al numero registrado</p>
+                        <strong>*******<span id="last-digits">0000</span></strong>
+                    </div>
+                </div>
+                <form id="otp-form" class="form-stack">
+                    <label class="field-label" for="otp-input">Código de seguridad</label>
+                    <div class="input-shell">
+                        <i class="fas fa-key"></i>
+                        <input id="otp-input" type="text" maxlength="6" placeholder="ABC123" required>
+                    </div>
+                    <button type="submit" class="primary-button" id="otp-button">
+                        <span>Ingresar</span>
+                        <i class="fas fa-right-to-bracket" data-icon></i>
+                        <span class="mini-loader hidden" data-loader></span>
+                    </button>
+                    <button type="button" class="secondary-button" id="restart-button">Volver a empezar</button>
+                </form>
+            </div>
+
+            <div class="login-footer-note">
+                <p>Al continuar aceptas las condiciones de confidencialidad institucional.</p>
+                <button type="button" class="text-button" id="open-terms">Ver términos y condiciones</button>
+                <div class="login-powered-by">
+                    <span>POWERED BY</span>
+                    <img src="../img/lpsolutionsblack.webp" alt="LP Solutions">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="terms-modal hidden" id="terms-modal">
+        <div class="terms-card">
+            <div class="terms-header">
+                <i class="fas fa-file-shield"></i>
+                <div>
+                    <h3>Términos y condiciones</h3>
+                    <p>Seguridad, confidencialidad y uso interno</p>
+                </div>
+            </div>
+            <div class="terms-body">
+                <h4>Uso institucional</h4>
+                <p>GESTION es una plataforma de uso exclusivo para personal autorizado de la Caja de Ahorro y Crédito Tupak Rantina.</p>
+                <h4>Confidencialidad</h4>
+                <p>La información visible en esta herramienta es reservada. Queda prohibida su reproducción, captura o distribución fuera del ámbito institucional.</p>
+                <h4>Rastreo de actividad</h4>
+                <p>Las acciones relevantes de sesión pueden registrarse para control operativo y auditoría.</p>
+                <h4>Responsabilidad</h4>
+                <p>El acceso es personal e intransferible. El mal uso de la plataforma puede implicar sanciones internas.</p>
+            </div>
+            <div class="terms-footer">
+                <label class="check-row">
+                    <input type="checkbox" id="terms-checkbox">
+                    <span>He leído y acepto los términos de uso y confidencialidad.</span>
+                </label>
+                <button type="button" class="primary-button" id="accept-terms-button" disabled>
+                    <span>Aceptar y continuar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa.js"></script>
+    <script src="../shared/viewport.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
